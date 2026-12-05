@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import toast from "react-hot-toast";
-import Spinner from "../../components/ui/Spinner";
+import { PageLoader } from "../../components/ui/Spinner";
 import { useAuth } from "../../hooks/useAuth";
 
 // Backend Google login ke baad yahan bhejta hai: /auth/google/success?token=...
@@ -29,12 +29,5 @@ export default function GoogleSuccessPage() {
       .catch(() => navigate("/login?error=google_failed", { replace: true }));
   }, [params, completeGoogleLogin, navigate]);
 
-  return (
-    <div className="grid min-h-screen place-items-center">
-      <div className="flex flex-col items-center gap-3">
-        <Spinner className="size-8" />
-        <p className="text-sm text-muted">Finishing Google sign-in</p>
-      </div>
-    </div>
-  );
+  return <PageLoader fullScreen label="Finishing Google sign-in" />;
 }
