@@ -12,6 +12,7 @@ import productRoute from "./routes/product.route.js";
 import cartRoute from "./routes/cart.route.js";
 import orderRoute from "./routes/order.route.js";
 import contactRoute from "./routes/contact.route.js";
+import chatRoute from "./routes/chat.route.js";
 
 const app = express();
 
@@ -51,6 +52,7 @@ app.use("/api/products", productRoute);
 app.use("/api/cart", cartRoute);
 app.use("/api/orders", orderRoute);
 app.use("/api/contact", contactRoute);
+app.use("/api/chat", chatRoute);
 
 app.use(notFound);
 app.use(errorHandler);

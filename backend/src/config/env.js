@@ -1,6 +1,5 @@
 import dotenv from "dotenv";
-import dns from "node:dns";
-dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
 // Sabse pehle load hona chahiye (isliye app.js / passport.js isay pehle import karte hain)
 dotenv.config();
 
@@ -27,6 +26,24 @@ export const env = {
     clientID: process.env.GOOGLE_CLIENT_ID,
     clientSecret: process.env.GOOGLE_CLIENT_SECRET,
     callbackURL: process.env.GOOGLE_CALLBACK_URL,
+  },
+  ai: {
+    // AI_PROVIDER=gemini | claude. Set na ho to jis ki key mili wahi use hoga.
+    provider: (
+      process.env.AI_PROVIDER ||
+      (process.env.GEMINI_API_KEY ? "gemini" : process.env.ANTHROPIC_API_KEY ? "claude" : "")
+    ).toLowerCase(),
+    geminiKey: process.env.GEMINI_API_KEY,
+    // 3.8-flash bohat busy/slow tha (38s+ ya 503), isliye tez model default hai
+    geminiModel: process.env.GEMINI_MODEL || "gemini-3.5-flash",
+    // Pehla model busy/slow ho to yeh try hote hain (comma separated)
+    geminiFallbackModels: (process.env.GEMINI_FALLBACK_MODELS || "gemini-flash-lite-latest,gemini-3.1-flash-lite")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean),
+    anthropicKey: process.env.ANTHROPIC_API_KEY,
+    claudeModel: process.env.CLAUDE_MODEL || "claude-haiku-5-5",
+    appName: process.env.APP_NAME || "Bazaarly",
   },
   imagekit: {
     privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
